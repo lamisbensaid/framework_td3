@@ -18,13 +18,24 @@
 import styles from "./Destination.module.css";
 import { useState } from "react";
 
+
 function Destination(props) {
+  // Les useState doivent être ICI, juste après l'accolade de Destination
   const [afficher, setAfficher] = useState(false);
-  const[favoris,setFavoris]=usestate(false);]
+  const [favoris, setFavoris] = useState("🤍");
+
+  function toggleFavoris() {
+    if (favoris === "🤍") {
+      setFavoris("🩷");
+    } else {
+      setFavoris("🤍");
+    }
+  }
 
   function swap() {
     setAfficher(!afficher);
   }
+
 
   return (
     <div className={styles.destination}>
@@ -42,9 +53,13 @@ function Destination(props) {
         {afficher ? "Masquer la description" : "Afficher la description"}
       </button>
 
+      {/* Bouton pour afficher et changer le cœur favori */}
+      <button onClick={toggleFavoris}>
+        {favoris}
+      </button>
+
       <h3 className={styles.prix}>{props.prix} DT</h3>
     </div>
   );
 }
-
 export default Destination;
