@@ -82,3 +82,222 @@ function Reservation() {
     setReservation(null);
     setErreurs({});
   }
+
+  // 6. Affichage
+  return (
+    <section className={styles.container}>
+      <h2>Réservez votre voyage</h2>
+
+      <form onSubmit={handleSubmit} noValidate>
+        {/* NOM */}
+        <div className={styles.formGroup}>
+          <label>Nom et prénom :</label>
+          <input
+            type="text"
+            className={erreurs.nom ? styles.inputError : ""}
+            value={nom}
+            onChange={(e) => {
+              setNom(e.target.value);
+              effacerErreur("nom");
+            }}
+            placeholder="Votre nom et prénom"
+          />
+          {erreurs.nom && <span className={styles.errorMessage}>{erreurs.nom}</span>}
+        </div>
+
+        {/* EMAIL */}
+        <div className={styles.formGroup}>
+          <label>Adresse e-mail :</label>
+          <input
+            type="email"
+            className={erreurs.email ? styles.inputError : ""}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              effacerErreur("email");
+            }}
+            placeholder="exemple@gmail.com"
+          />
+          {erreurs.email && (
+            <span className={styles.errorMessage}>{erreurs.email}</span>
+          )}
+        </div>
+
+        {/* TÉLÉPHONE */}
+        <div className={styles.formGroup}>
+          <label>Téléphone :</label>
+          <input
+            type="tel"
+            value={telephone}
+            onChange={(e) => setTelephone(e.target.value)}
+            placeholder="Votre numéro de téléphone"
+          />
+        </div>
+
+        {/* DESTINATION */}
+        <div className={styles.formGroup}>
+          <label>Destination :</label>
+          <select
+            className={erreurs.destination ? styles.inputError : ""}
+            value={destination}
+            onChange={(e) => {
+              setDestination(e.target.value);
+              effacerErreur("destination");
+            }}
+          >
+            <option value="">-- Choisir une destination --</option>
+            <option value="Santorin">Santorin</option>
+            <option value="Bali">Bali</option>
+            <option value="Rome">Rome</option>
+            <option value="Istanbul">Istanbul</option>
+          </select>
+          {erreurs.destination && (
+            <span className={styles.errorMessage}>{erreurs.destination}</span>
+          )}
+        </div>
+
+        {/* DATE DE DÉPART */}
+        <div className={styles.formGroup}>
+          <label>Date de départ :</label>
+          <input
+            type="date"
+            className={erreurs.dateDepart ? styles.inputError : ""}
+            value={dateDepart}
+            onChange={(e) => {
+              setDateDepart(e.target.value);
+              effacerErreur("dateDepart");
+            }}
+          />
+          {erreurs.dateDepart && (
+            <span className={styles.errorMessage}>{erreurs.dateDepart}</span>
+          )}
+        </div>
+
+        {/* NOMBRE DE VOYAGEURS */}
+        <div className={styles.formGroup}>
+          <label>Nombre de voyageurs :</label>
+          <input
+            type="number"
+            min="1"
+            className={erreurs.nbVoyageurs ? styles.inputError : ""}
+            value={nbVoyageurs}
+            onChange={(e) => {
+              setNbVoyageurs(e.target.value);
+              effacerErreur("nbVoyageurs");
+            }}
+          />
+          {erreurs.nbVoyageurs && (
+            <span className={styles.errorMessage}>{erreurs.nbVoyageurs}</span>
+          )}
+        </div>
+
+        {/* TYPE DE VOYAGE */}
+        <div className={styles.formGroup}>
+          <label>Type de voyage :</label>
+          <div className={styles.radioGroup}>
+            <label>
+              <input
+                type="radio"
+                name="typeVoyage"
+                value="Économique"
+                checked={typeVoyage === "Économique"}
+                onChange={(e) => setTypeVoyage(e.target.value)}
+              />
+              Économique
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="typeVoyage"
+                value="Confort"
+                checked={typeVoyage === "Confort"}
+                onChange={(e) => setTypeVoyage(e.target.value)}
+              />
+              Confort
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="typeVoyage"
+                value="Luxe"
+                checked={typeVoyage === "Luxe"}
+                onChange={(e) => setTypeVoyage(e.target.value)}
+              />
+              Luxe
+            </label>
+          </div>
+        </div>
+
+        {/* DEMANDES PARTICULIÈRES */}
+        <div className={styles.formGroup}>
+          <label>Demandes particulières :</label>
+          <textarea
+            value={demandes}
+            onChange={(e) => setDemandes(e.target.value)}
+            placeholder="Ex : chambre avec vue sur mer"
+          />
+        </div>
+
+        {/* BOUTONS */}
+        <div className={styles.buttons}>
+          <button type="submit" className={styles.submitButton}>
+            Réserver
+          </button>
+          <button
+            type="button"
+            className={styles.resetButton}
+            onClick={handleReset}
+          >
+            Réinitialiser
+          </button>
+        </div>
+      </form>
+
+      {/* RÉCAPITULATIF (affiché seulement si une réservation existe) */}
+      {reservation && (
+        <div className={styles.recap}>
+          <h3>Récapitulatif de votre réservation</h3>
+          <p>
+            <strong>Nom :</strong> {reservation.nom}
+          </p>
+          <p>
+            <strong>E-mail :</strong> {reservation.email}
+          </p>
+          <p>
+            <strong>Téléphone :</strong> {reservation.telephone || "Non renseigné"}
+          </p>
+          <p>
+            <strong>Destination :</strong> {reservation.destination}
+          </p>
+          <p>
+            <strong>Date de départ :</strong>{" "}
+            {new Date(reservation.dateDepart).toLocaleDateString("fr-FR")}
+          </p>
+          <p>
+            <strong>Voyageurs :</strong> {reservation.nbVoyageurs}
+          </p>
+          <p>
+            <strong>Type de voyage :</strong>{" "}
+            {reservation.typeVoyage || "Non précisé"}
+          </p>
+          <p>
+            <strong>Demandes :</strong> {reservation.demandes || "Aucune"}
+          </p>
+        </div>
+      )}
+
+      {/* POPUP */}
+      {showPopup && (
+        <div className={styles.overlay}>
+          <div className={styles.popup}>
+            <h3>Réservation enregistrée !</h3>
+            <p>Merci {reservation?.nom}, votre réservation a bien été prise en compte.</p>
+            <button onClick={() => setShowPopup(false)}>Fermer</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default Reservation;

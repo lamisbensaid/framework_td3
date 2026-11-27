@@ -1,6 +1,6 @@
 import Destination from "../Destination/Destination.jsx"
 import styles from "./Destinations.module.css";
-import destinations from "../../Data/DestinationList.js";
+import destinations from "./DestinationList.js";
 
 function Destinations() {
   return (
